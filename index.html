@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Рейтинг имиджевой работы ДЭР — АФМ РК</title>
-<meta name="description" content="Рейтинг региональных департаментов АФМ РК: январь–декабрь 2026. Обновлено 2026-12-03 09:24.">
+<meta name="description" content="Рейтинг региональных департаментов АФМ РК: январь–декабрь 2026. Обновлено 2026-12-03 09:33.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap">
 <script src="map.js"></script>
 <style>
@@ -397,6 +397,12 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
   .rr-mx td.rr-mx-sum { font-weight: 700; }
 
   /* Карточка региона */
+  .rr-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--color-border-line); border-radius: 999px; }
+  .rr-seg button { font: inherit; font-size: var(--cds-font-size-body); font-weight: 550; color: var(--color-fg-muted); background: none; border: 0;
+    padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: color .2s, background .2s; }
+  .rr-seg button:hover { color: var(--color-fg); }
+  .rr-seg button[aria-pressed="true"] { background: var(--rr-gold); color: #13203a; }
+  .rr-seg button:focus-visible { outline: 2px solid var(--rr-gold); outline-offset: 2px; }
   .rr-region { display: grid; gap: var(--cds-gap-md); min-height: 20rem; }
   .rr-region-head { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--cds-gap-md); }
   .rr-region-box { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: 2px; }
@@ -540,9 +546,10 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     <div class="city-band"><p id="band-sub"></p><h2 id="band-name"></h2></div>
     <div class="rr-card rr-wide">
       <h2>Карточка региона</h2>
-      <p class="rr-note">Всё по одному департаменту за месяц: место, баллы по показателям, материалы и репосты со ссылками.</p>
+      <p class="rr-note">Всё по одному департаменту с 1 октября 2026 года, когда подсчёт стал автоматическим: место, баллы по показателям, материалы и репосты со ссылками. Выберите весь период или отдельный месяц — так удобно сверить свои данные.</p>
       <div class="rr-filters">
         <select data-draw="region-pick" data-source="month" aria-label="Регион" id="rr-region-pick"></select>
+        <div class="rr-seg" role="group" aria-label="Период" data-draw="region-period" data-source="by_month"></div>
       </div>
       <div class="rr-region" data-draw="region-card" data-source="month cumulative releases reposts"></div>
     </div>
@@ -656,7 +663,11 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
   const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rowsOf = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
   const filter = {region: '', q: ''};
-  const pick = {region: ''};
+  const pick = {region: '', period: 'all'};
+  const MONTH_RU = {'01': 'Январь', '02': 'Февраль', '03': 'Март', '04': 'Апрель', '05': 'Май', '06': 'Июнь', '07': 'Июль',
+    '08': 'Август', '09': 'Сентябрь', '10': 'Октябрь', '11': 'Ноябрь', '12': 'Декабрь'};
+  const MONTH_IN = {'01': 'январе', '02': 'феврале', '03': 'марте', '04': 'апреле', '05': 'мае', '06': 'июне', '07': 'июле',
+    '08': 'августе', '09': 'сентябре', '10': 'октябре', '11': 'ноябре', '12': 'декабре'};
   const counted = new Set();
 
   // Вкладки
@@ -965,10 +976,33 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     sel.onchange = () => { pick.region = sel.value; dash.setLink(SLUGS[sel.value] || 'region'); dash.draw('region-card'); };
   });
 
+  dash.draw('region-period', (el) => {
+    const bm = rowsOf('by_month');
+    const months = bm ? [...new Set(bm.map((r) => r.month))].sort() : [];
+    el.hidden = months.length < 2;
+    if (el.hidden) { pick.period = 'all'; return; }
+    if (pick.period !== 'all' && !months.includes(pick.period)) pick.period = 'all';
+    const GEN = {'01': 'января', '02': 'февраля', '03': 'марта', '04': 'апреля', '05': 'мая', '06': 'июня', '07': 'июля',
+      '08': 'августа', '09': 'сентября', '10': 'октября', '11': 'ноября', '12': 'декабря'};
+    const opts = [['all', `Всё с 1 ${GEN[months[0].slice(5)]}`], ...months.map((m) => [m, MONTH_RU[m.slice(5)]])];
+    el.replaceChildren(...opts.map(([id, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      b.setAttribute('aria-pressed', String(pick.period === id));
+      b.onclick = () => { pick.period = id; dash.draw('region-period'); dash.draw('region-card'); };
+      return b;
+    }));
+  });
+
   dash.draw('region-card', (el) => {
     el.replaceChildren();
-    const month = rowsOf('month'), cum = rowsOf('cumulative'), rel = rowsOf('releases'), rep = rowsOf('reposts');
-    if (!month || !cum || !rel || !rep) return;
+    const all = rowsOf('month'), cum = rowsOf('cumulative'), relAll = rowsOf('releases'), repAll = rowsOf('reposts');
+    if (!all || !cum || !relAll || !repAll) return;
+    const per = pick.period;
+    const bm = rowsOf('by_month');
+    const month = per !== 'all' && bm ? bm.filter((r) => r.month === per) : all;
+    const rel = per !== 'all' ? relAll.filter((r) => r.month === per) : relAll;
+    const rep = per !== 'all' ? repAll.filter((r) => r.month === per) : repAll;
+    const perLabel = per === 'all' ? 'с 1 октября' : `за ${MONTH_RU[per.slice(5)].toLowerCase()}`;
     const name = pick.region || month[0].region;
     const m = num(month.find((r) => r.region === name) || month[0]);
     const c = cum.find((r) => r.region === name);
@@ -982,7 +1016,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     };
     const head = document.createElement('div'); head.className = 'rr-region-head';
     head.append(
-      box('Место за месяц', `${m.place} из ${month.length}`, `${f1(m.total)} балла`),
+      box(`Место ${perLabel}`, m.total > 0 ? `${m.place} из ${month.length}` : '—', m.total > 0 ? `${f1(m.total)} балла` : 'баллов нет'),
       box('Место с начала года', c ? `${c.place}` : '—', c ? `${f1(+c.total)} балла · движение ${+c.place_change > 0 ? '+' : ''}${c.place_change}` : ''),
       box('Новости / ролики', `${fInt(m.releases)} / ${fInt(m.content)}`),
       box('Репосты в СМИ', fInt(m.reposts), `${fInt(m.reposts_pts)} баллов`));
@@ -1005,7 +1039,9 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     const items = rel.filter((r) => r.region === name);
     const list = document.createElement('ul'); list.className = 'rr-region-list';
     if (!items.length) {
-      const li = document.createElement('li'); li.textContent = 'В этом месяце материалов не найдено.'; list.appendChild(li);
+      const li = document.createElement('li');
+      li.textContent = per === 'all' ? 'С 1 октября материалов не найдено.' : `В ${MONTH_IN[per.slice(5)]} материалов не найдено.`;
+      list.appendChild(li);
     }
     items.forEach((r) => {
       const li = document.createElement('li');
@@ -1061,7 +1097,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     });
   });
 </script>
-<p class="rr-foot-site">Рейтинг имиджевой работы департаментов экономических расследований АФМ РК · данные по 2026-12-03 · обновлено 2026-12-03 09:24</p>
+<p class="rr-foot-site">Рейтинг имиджевой работы департаментов экономических расследований АФМ РК · данные по 2026-12-03 · обновлено 2026-12-03 09:33</p>
 </div>
 <script>(function () {
 const GEO = window.KZ_GEO, MONTH = window.RATING_DATA.month, CUM = window.RATING_DATA.cumulative, SUM = window.RATING_DATA.summary[0];
