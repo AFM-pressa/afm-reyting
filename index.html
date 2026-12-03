@@ -152,8 +152,6 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
 .tp-val { font-weight: 700; font-size: 17px; white-space: nowrap; color: #efc512; font-variant-numeric: tabular-nums; }
 #top .rr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 820px) { #top .rr-grid { grid-template-columns: minmax(0, 1fr); } }
-/* Мини-вкладки отдельных месяцев рядом с переключателем периода */
-.seg-m button { padding: 9px 13px; }
 @media (max-width: 560px) { .ctrls { width: 100%; } .ctrls .seg { flex-wrap: wrap; } }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -209,7 +207,6 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
         <button id="m-cum" type="button" aria-pressed="true">С начала года</button>
         <button id="m-mon" type="button" aria-pressed="false"></button>
       </div>
-      <div class="seg seg-m" id="m-months" role="group" aria-label="Отдельный месяц"></div>
     </div>
   </header>
 
@@ -1107,13 +1104,12 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
 const GEO = window.KZ_GEO, MONTH = window.RATING_DATA.month, CUM = window.RATING_DATA.cumulative, SUM = window.RATING_DATA.summary[0];
 const MON = SUM.month_label.split(' ')[0], Mon = MON[0].toUpperCase() + MON.slice(1), PREV = SUM.prev_period[0].toUpperCase() + SUM.prev_period.slice(1);
 document.getElementById('m-mon').textContent = Mon;
-// Мини-вкладки отдельных месяцев: места и баллы только за выбранный месяц
+// Данные по отдельным месяцам (выбор месяца — во вкладке «Регион»)
 const BYM = window.RATING_DATA.by_month || [];
 const MONTH_NAMES = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const MONTHS = [...new Set(BYM.map(r => r.month))].sort();
 const monName = m => MONTH_NAMES[+m.slice(5) - 1];
 const monIn = {январь:'январе',февраль:'феврале',март:'марте',апрель:'апреле',май:'мае',июнь:'июне',июль:'июле',август:'августе',сентябрь:'сентябре',октябрь:'октябре',ноябрь:'ноябре',декабрь:'декабре'};
-document.getElementById('m-months').innerHTML = MONTHS.map(m => `<button type="button" data-m="${m}" aria-pressed="false">${monName(m)[0].toUpperCase()+monName(m).slice(1)}</button>`).join('');
 const [upDay, upTime] = SUM.updated_at.split(' ');
 document.getElementById('upd').textContent = `Обновлено ${upDay.split('-').reverse().join('.')} в ${upTime}`;
 const NAMES = {KZ11:'Акмола',KZ15:'Актобе',KZ19:'Алмат. обл.',KZ75:'г. Алматы',KZ23:'Атырау',KZ10:'Абай',KZ31:'Жамбыл',KZ62:'Ұлытау',KZ39:'Костанай',KZ43:'Кызылорда',KZ47:'Мангистау',KZ59:'СКО',KZ71:'г. Астана',KZ55:'Павлодар',KZ79:'г. Шымкент',KZ61:'Туркестан',KZ27:'ЗКО',KZ35:'Караганда',KZ33:'Жетісу',KZ63:'ВКО'};
@@ -1262,9 +1258,7 @@ function renderTable() {
 }
 function setView(v){ const t=v==='tbl'; if(t) release(); document.getElementById('hero').classList.toggle('tbl',t); document.getElementById('stage').hidden=t; document.getElementById('tv').hidden=!t; }
 document.getElementById('v-map').onclick=()=>setView('map'); document.getElementById('v-tbl').onclick=()=>setView('tbl');
-function setMode(m){ mode=m; document.getElementById('m-cum').setAttribute('aria-pressed',m==='cum'); document.getElementById('m-mon').setAttribute('aria-pressed',m==='mon');
-  document.querySelectorAll('#m-months button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m===m)); paint(); }
-document.querySelectorAll('#m-months button').forEach(b => { b.onclick = () => setMode(b.dataset.m); });
+function setMode(m){ mode=m; document.getElementById('m-cum').setAttribute('aria-pressed',m==='cum'); document.getElementById('m-mon').setAttribute('aria-pressed',m==='mon'); paint(); }
 document.getElementById('m-cum').onclick=()=>setMode('cum'); document.getElementById('m-mon').onclick=()=>setMode('mon');
 
 // Вкладка «Регион»: крупное название вместо фото
