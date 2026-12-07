@@ -527,6 +527,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
             <tr class="rr-group">
               <th rowspan="2">№</th>
               <th rowspan="2" class="rr-l">ДЭР</th>
+              <th rowspan="2" data-field="releases">Пресс-релизы<br><small>справочно</small></th>
               <th colspan="2">Репосты в ведущих СМИ<br><small>1 репост = 10 баллов</small></th>
               <th colspan="2">Просмотры<br><small>10 тыс. = 1 балл</small></th>
               <th colspan="2">Комментарии<br><small>50 = 1 балл</small></th>
@@ -934,6 +935,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
       const tr = tb.insertRow();
       const n = tr.insertCell(); n.textContent = r.place;
       regionCell(tr, r.region);
+      tr.insertCell().textContent = fInt(+r.releases || 0);
       [[r.reposts], [r.reposts_pts, 1], [r.views], [r.views_pts, 1], [r.comments], [r.comments_pts, 1]]
         .forEach(([v, pts]) => { const td = tr.insertCell(); td.textContent = pts ? f1(+v) : fInt(+v || 0); if (pts) td.className = 'rr-pts'; });
       barCell(tr, +r.total, max);
