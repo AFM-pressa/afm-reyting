@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Рейтинг имиджевой работы ДЭР — АФМ РК</title>
-<meta name="description" content="Рейтинг региональных департаментов АФМ РК: январь–декабрь 2026. Обновлено 2026-12-07 17:37.">
+<meta name="description" content="Рейтинг региональных департаментов АФМ РК: январь–декабрь 2026. Обновлено 2026-12-08 02:34.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap">
 <script src="map.js"></script>
 <style>
@@ -153,6 +153,20 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
 #top .rr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 820px) { #top .rr-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .ctrls { width: 100%; } .ctrls .seg { flex-wrap: wrap; } }
+/* Вкладка «Центральный аппарат» — справочно, вне рейтинга */
+.ca-lede { max-width: 80ch; }
+.ca-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 6px 0 18px; }
+.ca-kpi { display: grid; gap: 4px; padding: 16px 18px; border-radius: 12px; background: var(--color-panel); border: 1px solid var(--color-border-line); }
+.ca-kpi-l { font-size: 12.5px; color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .04em; }
+.ca-kpi b { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.ca-kpi small { color: var(--color-fg-muted); font-size: 12.5px; }
+.ca-tw { overflow-x: auto; }
+.ca-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ca-table th { text-align: left; font-weight: 600; color: var(--color-fg-muted); font-size: 12.5px; padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.ca-table td { padding: 9px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.ca-table td:not(:nth-child(2)) { white-space: nowrap; }
+.ca-table a { color: inherit; text-decoration-color: var(--color-fg-muted); }
+.ca-all { margin-top: 18px; }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="data.js"></script>
@@ -446,13 +460,14 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
 </style>
 
 <div class="rr">
-  <div class="rr-dl"><b>Итоговая таблица</b><a class="xls" href="files/afm-reyting-itogi-2026-12.xlsx" download>⬇ Скачать итоговую таблицу, январь–декабрь 2026 (Excel)</a><small>Файл обновляется вместе с рейтингом · данные по 2026-12-07</small></div>
+  <div class="rr-dl"><b>Итоговая таблица</b><a class="xls" href="files/afm-reyting-itogi-2026-12.xlsx" download>⬇ Скачать итоговую таблицу, январь–декабрь 2026 (Excel)</a><small>Файл обновляется вместе с рейтингом · данные по 2026-12-08</small></div>
   <nav class="rr-tabs" role="tablist" aria-label="Разделы">
     <button class="rr-tab" role="tab" data-tab="itogi" aria-selected="true">Итоги с начала года</button>
     <button class="rr-tab" role="tab" data-tab="mesyac" aria-selected="false">За месяц</button>
     <button class="rr-tab" role="tab" data-tab="region" aria-selected="false">Регион</button>
     <button class="rr-tab" role="tab" data-tab="materialy" aria-selected="false">Материалы и репосты</button>
     <button class="rr-tab" role="tab" data-tab="top" aria-selected="false">Топ</button>
+    <button class="rr-tab" role="tab" data-tab="central" aria-selected="false">Центральный аппарат</button>
     <button class="rr-tab" role="tab" data-tab="metodika" aria-selected="false">Методика</button>
   </nav>
 
@@ -615,6 +630,21 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
       <div class="rr-card"><h2>Лучшие посты по комментариям</h2><p class="rr-note">Где подписчики обсуждали больше всего</p><ol class="tp-list" id="tp-news-comments"></ol></div>
       <div class="rr-card"><h2>Регионы по комментариям</h2><p class="rr-note">Комментарии под постами департамента в Instagram</p><ol class="tp-list" id="tp-reg-comments"></ol></div>
     </div>
+  </section>
+
+  <section class="rr-panel" id="central" role="tabpanel" hidden>
+    <p class="rr-note ca-lede">Статистика центрального аппарата АФМ — справочно, в рейтинге не участвует. Пресс-релизы —
+      общеагентские публикации Telegram @afm_rk с 1 января (пара kz/ru = 1 релиз). Репосты — публикации ведущих СМИ,
+      повторившие эти релизы. Instagram — посты @afm_rk без привязки к региону.</p>
+    <div class="ca-kpis" id="ca-kpis"></div>
+    <div class="rr-grid">
+      <div class="rr-card"><h2>По месяцам</h2><p class="rr-note">Релизы, репосты и просмотры центрального аппарата</p>
+        <div class="ca-tw"><table class="ca-table"><thead><tr><th>Месяц</th><th>Пресс-релизы</th><th>Репосты</th><th>Просмотры Telegram</th><th>Посты Instagram</th><th>Просмотры Instagram</th><th>Комментарии</th></tr></thead><tbody id="ca-months"></tbody></table></div></div>
+      <div class="rr-card"><h2>Релизы с наибольшим числом репостов</h2><p class="rr-note">Какие общеагентские релизы чаще всего повторили ведущие СМИ</p><ol class="tp-list" id="ca-top-reposts"></ol></div>
+      <div class="rr-card"><h2>Самые просматриваемые посты Instagram</h2><p class="rr-note">Общеагентские посты @afm_rk с начала года</p><ol class="tp-list" id="ca-top-views"></ol></div>
+    </div>
+    <div class="rr-card ca-all"><h2>Все пресс-релизы центрального аппарата</h2>
+      <div class="ca-tw"><table class="ca-table"><thead><tr><th>Дата</th><th>Релиз</th><th>Просмотры Telegram</th><th>Репосты</th></tr></thead><tbody id="ca-releases"></tbody></table></div></div>
   </section>
 
   <section class="rr-panel" id="metodika" role="tabpanel" hidden>
@@ -1098,7 +1128,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     });
   });
 </script>
-<p class="rr-foot-site">Рейтинг имиджевой работы департаментов экономических расследований АФМ РК · данные по 2026-12-07 · обновлено 2026-12-07 17:37</p>
+<p class="rr-foot-site">Рейтинг имиджевой работы департаментов экономических расследований АФМ РК · данные по 2026-12-08 · обновлено 2026-12-08 02:34</p>
 </div>
 <script>(function () {
 const GEO = window.KZ_GEO, MONTH = window.RATING_DATA.month, CUM = window.RATING_DATA.cumulative, SUM = window.RATING_DATA.summary[0];
@@ -1182,7 +1212,7 @@ function paint() {
 function renderCard() {
   const id = hovered || locked || pinned, r = rowOf(id), c = document.getElementById('card');
   const move = mode==='cum' && r.prev_place !== r.place ? ` · было ${r.prev_place}-е` : '';
-  const parts = mode==='cum' ? `<p class="parts">${PREV} ${pts(r.prev_total)} + ${MON} ${pts(r.month_total)}</p>`
+  const parts = mode==='cum' ? `<p class="parts">Пресс-релизов с начала года: ${fmt(r.releases||0)}<br>${PREV} ${pts(r.prev_total)} + ${MON} ${pts(r.month_total)}</p>`
     : `<p class="parts">Релизов ${r.releases}, роликов и контента ${r.content}</p>`;
   const when = isMonth() ? ` · ${monName(mode)}` : '';
   const place = r.total ? `${r.place} место из 20${move}${when}` : `Баллов нет${isMonth() ? ` в ${monIn[monName(mode)]}` : ''}`;
@@ -1251,10 +1281,10 @@ document.getElementById('card').addEventListener('click', e => {
 
 function renderTable() {
   const cum = mode==='cum';
-  const heads = ['Место','Регион','Репосты','Баллы','Просмотры','Баллы','Комментарии','Баллы', ...(cum?[PREV,Mon,'Движение']:['Релизы','Контент']),'Итого'];
+  const heads = ['Место','Регион', ...(cum?['Пресс-релизы']:[]),'Репосты','Баллы','Просмотры','Баллы','Комментарии','Баллы', ...(cum?[PREV,Mon,'Движение']:['Релизы','Контент']),'Итого'];
   document.getElementById('thead').innerHTML = '<tr>'+heads.map(h=>`<th scope="col">${h}</th>`).join('')+'</tr>';
   const moved = r => { const d=r.prev_place-r.place; return d>0?`<span class="up">▲ ${d}</span>`:d<0?`<span class="down">▼ ${-d}</span>`:'—'; };
-  document.getElementById('tbody').innerHTML = data().map(r => `<tr class="${r.place<=3?'top3':''}" tabindex="0" data-id="${idOf(r.region)}"><td>${r.place}</td><td>${r.region}</td><td>${fmt(r.reposts)}</td><td>${pts(r.reposts_pts)}</td><td>${fmt(r.views)}</td><td>${pts(r.views_pts)}</td><td>${fmt(r.comments)}</td><td>${pts(r.comments_pts)}</td>${cum?`<td>${pts(r.prev_total)}</td><td>${pts(r.month_total)}</td><td>${moved(r)}</td>`:`<td>${r.releases}</td><td>${r.content}</td>`}<td class="t">${pts(r.total)}</td></tr>`).join('');
+  document.getElementById('tbody').innerHTML = data().map(r => `<tr class="${r.place<=3?'top3':''}" tabindex="0" data-id="${idOf(r.region)}"><td>${r.place}</td><td>${r.region}</td>${cum?`<td>${fmt(r.releases||0)}</td>`:''}<td>${fmt(r.reposts)}</td><td>${pts(r.reposts_pts)}</td><td>${fmt(r.views)}</td><td>${pts(r.views_pts)}</td><td>${fmt(r.comments)}</td><td>${pts(r.comments_pts)}</td>${cum?`<td>${pts(r.prev_total)}</td><td>${pts(r.month_total)}</td><td>${moved(r)}</td>`:`<td>${r.releases}</td><td>${r.content}</td>`}<td class="t">${pts(r.total)}</td></tr>`).join('');
 }
 function setView(v){ const t=v==='tbl'; if(t) release(); document.getElementById('hero').classList.toggle('tbl',t); document.getElementById('stage').hidden=t; document.getElementById('tv').hidden=!t; }
 document.getElementById('v-map').onclick=()=>setView('map'); document.getElementById('v-tbl').onclick=()=>setView('tbl');
@@ -1335,6 +1365,50 @@ window.__home = {pin, release, setView, setMode, draw, proj, REST, hover};
     document.getElementById('tp-news-comments').closest('.rr-card').hidden = true;
     document.getElementById('tp-reg-comments').closest('.rr-card').hidden = true;
   }
+})();
+(function () {
+  const CA = (window.RATING_DATA || {}).central;
+  if (!CA) return;
+  const MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+  const int = (n) => (n || 0).toLocaleString('ru-RU');
+  const big = (n) => (n >= 1e6 ? (n / 1e6).toLocaleString('ru-RU', {maximumFractionDigits: 2}) + ' млн'
+    : n >= 1e4 ? int(Math.round(n / 1e3)) + ' тыс.' : int(n));
+  const day = (d) => d.slice(0, 10).split('-').reverse().join('.');
+  const word = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one
+    : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const link = (text, href) => { const a = el('a', null, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const row = (cells) => { const tr = el('tr'); cells.forEach((c) => { const td = el('td'); td.append(c); tr.append(td); }); return tr; };
+
+  const t = CA.totals;
+  const kpi = (label, value, sub) => { const d = el('div', 'ca-kpi'); d.append(el('span', 'ca-kpi-l', label), el('b', null, value)); if (sub) d.append(el('small', null, sub)); return d; };
+  document.getElementById('ca-kpis').replaceChildren(
+    kpi('Пресс-релизы', int(t.releases), `с 1 января по ${day(CA.as_of)}`),
+    kpi('Репосты СМИ', int(t.reposts), 'ведущие СМИ из списка'),
+    kpi('Просмотры', big(t.tg_views + t.ig_views), `Telegram ${big(t.tg_views)} · Instagram ${big(t.ig_views)}`),
+    kpi('Комментарии', int(t.comments), `${int(t.ig_posts)} ${word(t.ig_posts, 'пост', 'поста', 'постов')} в Instagram`));
+
+  document.getElementById('ca-months').replaceChildren(...CA.by_month.map((m) => row([
+    MONTHS[+m.month.slice(5) - 1], int(m.releases), int(m.reposts), int(m.tg_views), int(m.ig_posts), int(m.ig_views), int(m.comments)])));
+
+  const item = (i, main, sub, value, href) => {
+    const li = el('li', 'tp-item' + (i < 3 ? ' tp-top' : ''));
+    const body = el('div', 'tp-body');
+    body.append(href ? Object.assign(link(main, href), {className: 'tp-title'}) : el('b', 'tp-title', main), el('span', 'tp-sub', sub));
+    li.append(el('span', 'tp-n', i + 1), body, el('span', 'tp-val', value));
+    return li;
+  };
+  const top = [...CA.releases].sort((a, b) => b.reposts - a.reposts || b.tg_views - a.tg_views).slice(0, 5);
+  document.getElementById('ca-top-reposts').replaceChildren(...top.map((r, i) =>
+    item(i, r.title, `${day(r.date)} · ${big(r.tg_views)} просмотров в Telegram`, `${r.reposts} ${word(r.reposts, 'репост', 'репоста', 'репостов')}`, r.url)));
+  document.getElementById('ca-top-views').replaceChildren(...CA.ig_top.map((p, i) =>
+    item(i, p.title, `${day(p.date)} · ${int(p.comments)} ${word(p.comments, 'комментарий', 'комментария', 'комментариев')}`, big(p.views), p.url)));
+
+  document.getElementById('ca-releases').replaceChildren(...[...CA.releases].reverse().map((r) => {
+    const tr = row([day(r.date), link(r.title, r.url), int(r.tg_views), int(r.reposts)]);
+    if (r.media && r.media.length) tr.title = r.media.join(', ');
+    return tr;
+  }));
 })();
 </script>
 <script>window.__dashRunAll();</script>
