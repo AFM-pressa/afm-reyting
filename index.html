@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Рейтинг имиджевой работы ДЭР — АФМ РК</title>
-<meta name="description" content="Рейтинг региональных департаментов АФМ РК: январь–декабрь 2026. Обновлено 2026-12-25 15:00.">
+<meta name="description" content="Рейтинг региональных департаментов АФМ РК: январь–декабрь 2026. Обновлено 2026-12-31 10:24.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap">
 <script src="map.js"></script>
 <style>
@@ -406,10 +406,11 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
   .rr-matrix { overflow-x: auto; min-height: 12rem; }
   .rr-mx { border-collapse: separate; border-spacing: 3px; font-size: var(--cds-font-size-caption); }
   .rr-mx th { font-weight: 600; color: var(--color-fg-muted); padding: 2px 6px; white-space: nowrap; }
-  .rr-mx th.rr-mx-col { writing-mode: vertical-rl; transform: rotate(180deg); height: 9rem; text-align: left; vertical-align: bottom; }
+  .rr-mx th.rr-mx-col { writing-mode: vertical-rl; transform: rotate(180deg); height: 12.5rem; text-align: left; vertical-align: bottom; }
   .rr-mx th.rr-mx-row { text-align: left; }
   .rr-mx td { width: 2rem; height: 2rem; text-align: center; border-radius: 5px; font-variant-numeric: tabular-nums; }
   .rr-mx td.rr-mx-sum { font-weight: 700; }
+  .rr-mx-total th.rr-mx-row, .rr-mx-total td { height: 2.4rem; font-weight: 700; color: var(--color-fg); border-top: 2px solid var(--color-border-line); border-radius: 0; }
 
   /* Карточка региона */
   .rr-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--color-border-line); border-radius: 999px; }
@@ -460,60 +461,15 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
 </style>
 
 <div class="rr">
-  <div class="rr-dl"><b>Итоговая таблица</b><a class="xls" href="files/afm-reyting-itogi-2026-12.xlsx" download>⬇ Скачать итоговую таблицу, январь–декабрь 2026 (Excel)</a><small>Файл обновляется вместе с рейтингом · данные по 2026-12-25</small></div>
+  <div class="rr-dl"><b>Итоговая таблица</b><a class="xls" href="files/afm-reyting-itogi-2026-12.xlsx" download>⬇ Скачать итоговую таблицу, январь–декабрь 2026 (Excel)</a><small>Файл обновляется вместе с рейтингом · данные по 2026-12-29</small></div>
   <nav class="rr-tabs" role="tablist" aria-label="Разделы">
     <button class="rr-tab" role="tab" data-tab="itogi" aria-selected="true">Итоги с начала года</button>
-    <button class="rr-tab" role="tab" data-tab="mesyac" aria-selected="false">За месяц</button>
     <button class="rr-tab" role="tab" data-tab="region" aria-selected="false">Регион</button>
     <button class="rr-tab" role="tab" data-tab="materialy" aria-selected="false">Материалы и репосты</button>
     <button class="rr-tab" role="tab" data-tab="top" aria-selected="false">Топ</button>
     <button class="rr-tab" role="tab" data-tab="central" aria-selected="false">Центральный аппарат</button>
     <button class="rr-tab" role="tab" data-tab="metodika" aria-selected="false">Методика</button>
   </nav>
-
-  <section class="rr-panel" id="mesyac" role="tabpanel" hidden>
-    <div class="rr-podium" data-draw="podium" data-source="month"></div>
-
-    <div class="rr-card rr-wide" id="rating-chart">
-      <h2>Баллы по регионам</h2>
-      <p class="rr-note">Сумма трёх показателей. Наведите на строку — разбивка; нажмите — карточка региона.</p>
-      <div class="rr-legend">
-        <span><i class="rr-sw s1"></i>Репосты в СМИ</span>
-        <span><i class="rr-sw s2"></i>Просмотры</span>
-        <span><i class="rr-sw s3"></i>Комментарии</span>
-      </div>
-      <div class="rr-chart" data-draw="chart" data-source="month"></div>
-    </div>
-
-    <div class="rr-card rr-wide">
-      <h2>Без публикаций за период</h2>
-      <p class="rr-note">Департаменты, у которых не найдено ни одной новости в @afm_rk и ни одного поста с хештегом региона.</p>
-      <div class="rr-zero-list" data-draw="zero-list" data-source="month"></div>
-    </div>
-
-    <div class="rr-card rr-wide" id="rating-table">
-      <h2>Таблица за месяц</h2>
-      <p class="rr-note">С 1 октября по текущую дату, формат таблицы менеджера. Ссылки на каждый материал — во вкладках «Регион» и «Материалы и репосты».</p>
-      <div class="rr-scroll">
-        <table class="rr-table" data-source="month" data-row-key="region">
-          <thead><tr>
-            <th data-field="place">Место</th>
-            <th class="rr-l" data-field="region">ДЭР</th>
-            <th data-field="releases">Новости</th>
-            <th data-field="content">Ролики</th>
-            <th data-field="reposts">Репосты</th>
-            <th data-field="reposts_pts">балл</th>
-            <th data-field="views">Просмотры</th>
-            <th data-field="views_pts">балл</th>
-            <th data-field="comments">Комментарии</th>
-            <th data-field="comments_pts">балл</th>
-            <th data-field="total">Общий балл</th>
-          </tr></thead>
-          <tbody data-draw="month-table"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
 
   <section class="rr-panel" id="itogi" role="tabpanel">
     <div class="rr-podium" data-draw="podium-year" data-source="cumulative"></div>
@@ -563,7 +519,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     <div class="city-band"><p id="band-sub"></p><h2 id="band-name"></h2></div>
     <div class="rr-card rr-wide">
       <h2>Карточка региона</h2>
-      <p class="rr-note">Всё по одному департаменту с 1 октября 2026 года, когда подсчёт стал автоматическим: место, баллы по показателям, материалы и репосты со ссылками. Выберите весь период или отдельный месяц — так удобно сверить свои данные.</p>
+      <p class="rr-note">Всё по одному департаменту за текущий месяц: место, баллы по показателям, материалы и репосты со ссылками.</p>
       <div class="rr-filters">
         <select data-draw="region-pick" data-source="month" aria-label="Регион" id="rr-region-pick"></select>
         <div class="rr-seg" role="group" aria-label="Период" data-draw="region-period" data-source="by_month"></div>
@@ -574,7 +530,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
 
   <section class="rr-panel" id="materialy" role="tabpanel" hidden>
     <div class="rr-card rr-wide" id="releases-list">
-      <h2>Новости и ролики месяца</h2>
+      <h2>Новости и ролики: <span data-draw="month-label" data-source="summary" data-field="month_label" data-row="0">—</span></h2>
       <p class="rr-note">Новости — из Telegram @afm_rk (просмотры Instagram + Telegram). Ролики, Qyzmet и контент — только Instagram, регион по хештегу.</p>
       <div class="rr-scroll">
         <table class="rr-table" data-source="releases" data-row-key="id">
@@ -594,13 +550,13 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
 
     <div class="rr-card rr-wide" id="matrix">
       <h2>Кто из СМИ подхватил релизы</h2>
-      <p class="rr-note">Число репостов по каждому региону и СМИ. Пустая клетка — публикаций не было.</p>
+      <p class="rr-note">Число репостов за текущий месяц по каждому региону и СМИ. Пустая клетка — публикаций не было.</p>
       <div class="rr-matrix" data-draw="matrix" data-source="matrix"></div>
     </div>
 
     <div class="rr-card rr-wide" id="reposts">
       <h2>Все репосты</h2>
-      <p class="rr-note">Одна строка — один засчитанный репост со ссылкой на публикацию.</p>
+      <p class="rr-note">Одна строка — один засчитанный репост со ссылкой на публикацию, с 1 октября 2026 года.</p>
       <div class="rr-filters">
         <select data-draw="region-filter" data-source="reposts" aria-label="Регион" id="rr-region"></select>
         <input type="search" class="rr-search" id="rr-search" placeholder="Поиск по СМИ или релизу" aria-label="Поиск">
@@ -782,7 +738,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     return bar;
   };
 
-  // Тройка лидеров (за месяц и за период с начала года)
+  // Тройка лидеров с начала года
   const podium = (name, id, label) => dash.draw(name, (el) => {
     el.replaceChildren();
     const rows = rowsOf(id);
@@ -807,10 +763,9 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
       el.appendChild(card);
     });
   });
-  podium('podium', 'month', 'за месяц');
   podium('podium-year', 'cumulative', 'с начала года');
 
-  // График (общий для месяца и для итогов с начала года)
+  // График итогов с начала года
   const animated = new Set();
   const stackChart = (name, id) => dash.draw(name, (el) => {
     el.replaceChildren();
@@ -876,17 +831,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
       })
       .on('mouseleave', () => { tip.hidden = true; });
   });
-  stackChart('chart', 'month');
   stackChart('cum-chart', 'cumulative');
-
-  dash.draw('zero-list', (el) => {
-    el.replaceChildren();
-    const rows = rowsOf('month');
-    if (!rows) return;
-    rows.filter((r) => +r.total === 0).forEach((r) => {
-      const s = document.createElement('span'); s.textContent = r.region; el.appendChild(s);
-    });
-  });
 
   // Таблицы
   const barCell = (tr, value, max) => {
@@ -909,22 +854,6 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     a.addEventListener('click', (e) => { e.preventDefault(); openRegion(name); });
     td.appendChild(a);
   };
-
-  dash.draw('month-table', (tb) => {
-    tb.replaceChildren();
-    const rows = rowsOf('month');
-    if (!rows) return;
-    const max = d3.max(rows, (r) => +r.total);
-    rows.forEach((r) => {
-      const tr = tb.insertRow();
-      if (+r.total === 0) tr.className = 'rr-zero';
-      placeCell(tr, r.place);
-      regionCell(tr, r.region);
-      [[r.releases], [r.content], [r.reposts], [r.reposts_pts, 1], [r.views], [r.views_pts, 1], [r.comments], [r.comments_pts, 1]]
-        .forEach(([v, pts]) => { const td = tr.insertCell(); td.textContent = pts ? f1(+v) : fInt(+v || 0); if (pts) td.className = 'rr-pts'; });
-      barCell(tr, +r.total, max);
-    });
-  });
 
   dash.draw('cum-table', (tb) => {
     tb.replaceChildren();
@@ -977,7 +906,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     const byRegion = d3.rollup(rows, (v) => d3.sum(v, (d) => +d.reposts), (d) => d.region);
     const regions = [...byRegion].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([r]) => r);
     const max = d3.max(rows, (r) => +r.reposts) || 1;
-    const ramp = d3.interpolateRgb(css('--rr-gold-2'), css('--rr-navy-2'));
+    const ramp = d3.interpolateRgb('#98a4f2', '#3644b0');
     const cell = new Map(rows.map((r) => [`${r.region}|${r.media}`, +r.reposts]));
     const table = document.createElement('table'); table.className = 'rr-mx';
     const head = table.createTHead().insertRow();
@@ -997,6 +926,11 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
       });
       const s = tr.insertCell(); s.className = 'rr-mx-sum'; s.textContent = byRegion.get(reg);
     });
+    const byMedia = d3.rollup(rows, (v) => d3.sum(v, (d) => +d.reposts), (d) => d.media);
+    const foot = table.createTFoot().insertRow(); foot.className = 'rr-mx-total';
+    const fth = document.createElement('th'); fth.className = 'rr-mx-row'; fth.textContent = 'Итого'; foot.appendChild(fth);
+    media.forEach((m) => { const td = foot.insertCell(); td.textContent = byMedia.get(m) || 0; td.title = `Итого · ${m}: ${byMedia.get(m) || 0}`; });
+    const all = foot.insertCell(); all.className = 'rr-mx-sum'; all.textContent = d3.sum(rows, (r) => +r.reposts);
     el.appendChild(table);
   });
 
@@ -1034,8 +968,9 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     const bm = rowsOf('by_month');
     const month = per !== 'all' && bm ? bm.filter((r) => r.month === per) : all;
     const rel = per !== 'all' ? relAll.filter((r) => r.month === per) : relAll;
-    const rep = per !== 'all' ? repAll.filter((r) => r.month === per) : repAll;
-    const perLabel = per === 'all' ? 'с 1 октября' : `за ${MONTH_RU[per.slice(5)].toLowerCase()}`;
+    const repMonth = per !== 'all' ? per : rowsOf('summary')[0].month;
+    const rep = repAll.filter((r) => r.month === repMonth);
+    const perLabel = `за ${(per === 'all' ? rowsOf('summary')[0].month : per).slice(5).replace(/^../, (m) => MONTH_RU[m].toLowerCase())}`;
     const name = pick.region || month[0].region;
     const m = num(month.find((r) => r.region === name) || month[0]);
     const c = cum.find((r) => r.region === name);
@@ -1073,7 +1008,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     const list = document.createElement('ul'); list.className = 'rr-region-list';
     if (!items.length) {
       const li = document.createElement('li');
-      li.textContent = per === 'all' ? 'С 1 октября материалов не найдено.' : `В ${MONTH_IN[per.slice(5)]} материалов не найдено.`;
+      li.textContent = `В ${MONTH_IN[(per === 'all' ? rowsOf('summary')[0].month : per).slice(5)]} материалов пока нет.`;
       list.appendChild(li);
     }
     items.forEach((r) => {
@@ -1130,7 +1065,7 @@ a.tp-title:hover { text-decoration: underline; text-decoration-color: #efc512; t
     });
   });
 </script>
-<p class="rr-foot-site">Рейтинг имиджевой работы департаментов экономических расследований АФМ РК · данные по 2026-12-25 · обновлено 2026-12-25 15:00</p>
+<p class="rr-foot-site">Рейтинг имиджевой работы департаментов экономических расследований АФМ РК · данные по 2026-12-29 · обновлено 2026-12-31 10:24</p>
 </div>
 <script>(function () {
 const GEO = window.KZ_GEO, MONTH = window.RATING_DATA.month, CUM = window.RATING_DATA.cumulative, SUM = window.RATING_DATA.summary[0];
@@ -1411,6 +1346,83 @@ window.__home = {pin, release, setView, setMode, draw, proj, REST, hover};
     if (r.media && r.media.length) tr.title = r.media.join(', ');
     return tr;
   }));
+})();
+// Просмотр поста Instagram прямо на странице. Без входа в аккаунт Instagram закрывает пост окном «Зарегистрируйтесь»,
+// а официальный встроенный просмотр (/embed/) показывает обложку, подпись и лайки без входа — в Safari, Chrome и на телефоне.
+// Подключается к порталу, к странице мониторинга (её отдаёт server/modules/monitor) и к сайту «Рейтинг регионов».
+// Обычные щелчки перехватываются, ⌘/Ctrl-щелчок и средняя кнопка открывают Instagram как раньше.
+
+(() => {
+  const POST = /^https?:\/\/(?:www\.)?instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(p|reels?|tv)\/([A-Za-z0-9_-]+)/i;
+  const postOf = (url) => {
+    const m = POST.exec(url || '');
+    if (!m) return null;
+    const kind = m[1].toLowerCase() === 'reels' ? 'reel' : m[1].toLowerCase();
+    return { page: `https://www.instagram.com/${kind}/${m[2]}/`, embed: `https://www.instagram.com/p/${m[2]}/embed/captioned/` };
+  };
+
+  const STYLE = `
+.igp { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 16px; background: rgba(6, 9, 20, .72); font: 14px/1.45 Inter, -apple-system, "Segoe UI", sans-serif; animation: igp-in .16s ease-out; }
+.igp * { box-sizing: border-box; }
+.igp-card { display: flex; flex-direction: column; width: min(500px, 100%); height: min(860px, 100%); border-radius: 18px; overflow: hidden; background: #fff; color: #14182b; box-shadow: 0 24px 70px rgba(0, 0, 0, .45); }
+.igp-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #e4e6ee; }
+.igp-bar b { flex: 1; font-size: 14px; }
+.igp-bar a, .igp-bar button { display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border: 1px solid #d5d9e6; border-radius: 10px; background: #fff; color: #14182b; font: 600 13px/1 inherit; font-family: inherit; text-decoration: none; cursor: pointer; }
+.igp-bar a:hover, .igp-bar button:hover { background: #f2f4fa; }
+.igp-bar :focus-visible { outline: 2px solid #3554d1; outline-offset: 2px; }
+.igp-body { position: relative; flex: 1; min-height: 0; }
+.igp-body p { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 24px; text-align: center; color: #5b627a; }
+.igp-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.igp-body iframe.wait { opacity: 0; }
+.igp-note { margin: 0; padding: 9px 14px; border-top: 1px solid #e4e6ee; font-size: 12px; color: #5b627a; }
+@media (max-width: 480px) { .igp { padding: 0; } .igp-card { border-radius: 0; } .igp-bar b { display: none; } .igp-bar .igp-x { margin-left: auto; } }
+@media (prefers-reduced-motion: reduce) { .igp { animation: none; } }
+@keyframes igp-in { from { opacity: 0; } }`;
+
+  // Мониторинг стоит на странице портала в рамке: окно открываем на самом портале, если браузер разрешает
+  function host() {
+    try { if (window.top.document.body) return window.top.document; } catch { /* чужой сайт снаружи: показываем у себя */ }
+    return document;
+  }
+
+  function open(post) {
+    const doc = host();
+    doc.querySelector('.igp')?.remove();
+    const back = document.activeElement;
+    const box = doc.createElement('div');
+    box.className = 'igp';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Публикация Instagram');
+    box.innerHTML = `<style>${STYLE}</style><div class="igp-card">
+      <div class="igp-bar"><b>Публикация Instagram</b><button type="button" class="igp-copy">Копировать ссылку</button>
+        <a href="${post.page}" target="_blank" rel="noopener noreferrer" data-ig-direct>Открыть в Instagram</a>
+        <button type="button" class="igp-x" aria-label="Закрыть">✕</button></div>
+      <div class="igp-body"><p>Загружаем публикацию…</p><iframe class="wait" src="${post.embed}" title="Публикация Instagram" referrerpolicy="no-referrer" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+      <p class="igp-note">Некоторые видео Instagram разрешает смотреть только у себя: нажмите «Открыть в Instagram» и войдите в аккаунт.</p></div>`;
+    const keys = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    function close() { box.remove(); doc.removeEventListener('keydown', keys, true); back?.focus?.(); }
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('.igp-x')) close(); });
+    box.querySelector('iframe').addEventListener('load', (e) => e.target.classList.remove('wait'));
+    box.querySelector('.igp-copy').addEventListener('click', async (e) => {
+      const b = e.currentTarget;
+      try { await doc.defaultView.navigator.clipboard.writeText(post.page); b.textContent = 'Скопировано'; } catch { b.textContent = 'Не удалось'; }
+      setTimeout(() => { b.textContent = 'Копировать ссылку'; }, 1800);
+    });
+    doc.addEventListener('keydown', keys, true);
+    doc.body.append(box);
+    box.querySelector('.igp-x').focus();
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest?.('a[href]');
+    const post = a && !a.hasAttribute('data-ig-direct') && postOf(a.href);
+    if (!post) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(post);
+  }, true);
 })();
 </script>
 <script>window.__dashRunAll();</script>
